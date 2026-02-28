@@ -161,7 +161,6 @@ export const Contact: React.FC = () => {
                                         value={inputValue}
                                         onChange={(e) => setInputValue(e.target.value)}
                                         className="flex-1 bg-transparent border-none outline-none text-white focus:ring-0 p-0"
-                                        autoFocus
                                     />
                                 </form>
                             )}
