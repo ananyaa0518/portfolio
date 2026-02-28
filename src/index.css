@@ -7,15 +7,11 @@
   --font-space: "Space Grotesk", sans-serif;
   --font-inter: "Inter", sans-serif;
 
-  --color-neutral-bg: #F4F4F0;
-  --color-neutral-text: #111111;
-  --color-dark-bg: #0A0A0A;
-  --color-dark-text: #EDEDED;
-  --color-accent: #FF0000;
-  
-  --color-neon-bg: #0f0f1b;
-  --color-neon-text: #00ffcc;
-  --color-neon-accent: #ff00ff;
+  --color-neutral-bg: #FAFAFA;
+  --color-neutral-text: #09090B;
+  --color-dark-bg: #09090B;
+  --color-dark-text: #FAFAFA;
+  --color-accent: #2563EB;
 }
 
 @layer base {
@@ -31,22 +27,22 @@
     --accent-color: var(--color-accent);
   }
 
-  .theme-neon {
-    --bg-color: var(--color-neon-bg);
-    --text-color: var(--color-neon-text);
-    --accent-color: var(--color-neon-accent);
-  }
-
   body {
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: var(--font-inter);
     transition: background-color 0.5s ease, color 0.5s ease;
     overflow-x: hidden;
-    cursor: none; /* For custom cursor */
+    cursor: none;
+    /* For custom cursor */
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-anton);
     text-transform: uppercase;
   }
@@ -56,9 +52,11 @@
   .text-accent {
     color: var(--accent-color);
   }
+
   .bg-accent {
     background-color: var(--accent-color);
   }
+
   .border-accent {
     border-color: var(--accent-color);
   }
