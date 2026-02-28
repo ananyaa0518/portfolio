@@ -2,12 +2,9 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 const sections = [
-    { id: 'experience', number: '01.', label: 'Experience' },
-    { id: 'education', number: '02.', label: 'Education' },
-    { id: 'skills', number: '03.', label: 'Skills' },
-    { id: 'interests', number: '04.', label: 'Interests' },
-    { id: 'hobbies', number: '05.', label: 'Hobbies' },
-    { id: 'works', number: '06.', label: 'Works' }
+    { id: 'skills', number: '01.', label: 'Skills' },
+    { id: 'works', number: '02.', label: 'Projects' },
+    { id: 'contact', number: '03.', label: 'Contact' }
 ];
 
 export const TableOfContents: React.FC = () => {

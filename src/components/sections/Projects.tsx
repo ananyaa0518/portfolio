@@ -4,67 +4,40 @@ import { ExternalLink, Github, Play } from 'lucide-react';
 
 const projects = [
     {
-        title: 'Nexus SaaS Platform',
-        description: 'A comprehensive B2B management suite with real-time analytics and predictive modeling.',
-        stack: ['React', 'Node.js', 'PostgreSQL', 'Redis'],
-        metrics: '10k+ active users \u2022 99.99% Uptime',
-        featured: true,
-        link: '#',
-        github: '#'
+        title: 'Moodify',
+        description: 'A mood detection and recommendation engine utilizing sentiment analysis.',
+        stack: ['Next.js 14', 'MongoDB', 'TailwindCSS', 'VADER Sentiment', 'Chart.js', 'Cheerio', 'RSS'],
+        metrics: 'Sentiment Analysis \u2022 Custom Recommendations',
+        featured: false,
+        link: 'https://moodifydetector.vercel.app/',
+        github: 'https://github.com/ananyaa0518/Moodify'
     },
     {
-        title: 'E-Commerce Core',
-        description: 'High-performance storefront API handling 5k+ requests per second.',
-        stack: ['Go', 'GraphQL', 'MongoDB'],
-        metrics: '$2M processed \u2022 50ms avg response',
+        title: 'ResQAI',
+        description: 'An AI-driven emergency response platform for rapid incident reporting and triaging.',
+        stack: ['Next.js', 'React', 'FastAPI', 'PostgreSQL', 'TailwindCSS'],
+        metrics: 'Real-time Reporting \u2022 AI Triage',
         featured: false,
-        link: '#',
-        github: '#'
+        link: 'https://youtu.be/r5XmbAlUuz8',
+        github: 'https://github.com/ananyaa0518/resQAI'
     },
     {
-        title: 'Neural Net Visualizer',
-        description: 'Interactive educational tool for understanding deep learning models in the browser.',
-        stack: ['Vue.js', 'WebGL', 'TensorFlow.js'],
-        metrics: 'Featured on Product Hunt \u2022 50k views',
+        title: 'SkillSync',
+        description: 'A comprehensive student portfolio and skill-matching platform.',
+        stack: ['Next.js', 'React', 'Node.js', 'MongoDB', 'Mongoose'],
+        metrics: 'Student Portfolios \u2022 Skill Matching',
         featured: false,
-        link: '#',
-        github: '#'
-    },
-    {
-        title: 'Crypto Arbitrage Bot',
-        description: 'Automated trading algorithm executing sub-millisecond trades across exchanges.',
-        stack: ['Python', 'Rust', 'Docker'],
-        metrics: '+24% APY \u2022 Zero downtime',
-        featured: false,
-        link: '#',
-        github: '#'
-    },
-    {
-        title: 'Social Audio App',
-        description: 'Low-latency voice chat platform for gaming communities.',
-        stack: ['React Native', 'WebRTC', 'Elixir'],
-        metrics: '4.8 App Store \u2022 100k downloads',
-        featured: false,
-        link: '#',
-        github: '#'
-    },
-    {
-        title: 'DevOps CLI toolkit',
-        description: 'A collection of shell utilities to automate infrastructure provisioning.',
-        stack: ['Bash', 'Go', 'AWS CLI'],
-        metrics: 'Adopted by 50+ internal teams',
-        featured: false,
-        link: '#',
-        github: '#'
+        link: 'https://student-portfolio-platform-jade.vercel.app/',
+        github: 'https://github.com/ananyaa0518/SkillSync'
     }
 ];
 
 export const Projects: React.FC = () => {
     return (
-        <section id="works" className="min-h-screen w-full p-8 md:p-16 bg-neutral-bg dark:bg-dark-bg text-neutral-text dark:text-dark-text border-b-8 border-black dark:border-white">
-            <div className="max-w-7xl mx-auto">
-                <h2 className="text-6xl md:text-9xl font-anton uppercase mb-16 tracking-tighter">
-                    .BATTLES <span className="text-accent underline decoration-[12px] underline-offset-[16px]">WON</span>
+        <section id="works" className="w-full max-w-7xl mx-auto py-16 px-6 md:px-12">
+            <div>
+                <h2 className="text-4xl md:text-5xl font-anton uppercase mb-12 tracking-tighter">
+                    .MY <span className="text-accent underline decoration-[8px] underline-offset-[12px]">PROJECTS</span>
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-[minmax(300px,auto)]">
@@ -81,8 +54,7 @@ export const Projects: React.FC = () => {
                                 rotateY: 5,
                                 boxShadow: "20px 20px 0px 0px var(--accent-color)"
                             }}
-                            className={`group border-4 border-black dark:border-white p-8 flex flex-col justify-between transition-all duration-300 transform-gpu bg-white dark:bg-[#111] ${project.featured ? 'md:col-span-2 lg:col-span-2 row-span-2 border-accent' : ''
-                                }`}
+                            className="group border-2 border-black/10 dark:border-white/10 rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 transform-gpu bg-[#F4F4F0] dark:bg-[#111]"
                         >
                             <div>
                                 {project.featured && (
@@ -110,7 +82,7 @@ export const Projects: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-8 pt-4 border-t-2 border-black dark:border-white flex flex-col gap-4">
+                            <div className="mt-8 pt-4 border-t-2 border-black/10 dark:border-white/10 flex flex-col gap-4">
                                 <div className="font-mono text-sm uppercase tracking-widest text-accent font-bold">
                                     [ {project.metrics} ]
                                 </div>

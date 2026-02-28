@@ -1,95 +1,84 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { TableOfContents } from '../ui/TableOfContents';
+import { FileText, Send } from 'lucide-react';
+import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiFigma, SiFramer } from 'react-icons/si';
+
+const Badge = ({ children, color, icon }: { children: React.ReactNode, color: string, icon?: React.ReactNode }) => (
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#1a1a1a] border border-dotted border-[#555] rounded-md text-sm md:text-base font-inter text-gray-200 shadow-sm align-middle mx-1 translate-y-[-2px] hover:border-gray-400 hover:bg-[#222] transition-colors cursor-default">
+        {icon ? (
+            <span className="flex items-center justify-center w-3 h-3 md:w-4 md:h-4 mr-0.5">{icon}</span>
+        ) : (
+            <span className="w-2.5 h-2.5 rounded-full mr-0.5" style={{ backgroundColor: color }} />
+        )}
+        {children}
+    </span>
+);
 
 export const Hero: React.FC = () => {
-    // Simple particle generator
-    const particles = Array.from({ length: 100 }).map((_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-    }));
 
     return (
-        <section className="relative min-h-screen w-full flex flex-col justify-between p-6 md:p-12 overflow-hidden bg-neutral-bg dark:bg-dark-bg border-b-8 border-black dark:border-white">
-            {/* Background Particles (Origin Story Concept) */}
-            <div className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-40">
-                {particles.map((p) => (
+        <section className="relative w-full flex flex-col justify-center pt-32 pb-8 px-6 md:px-12 overflow-hidden">
+            {/* Bento Grid Layout */}
+            <div className="max-w-7xl w-full mx-auto z-10 pt-24 md:pt-0">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+
+                    {/* Main Name & Title Box (Spans 8 cols) */}
                     <motion.div
-                        key={p.id}
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{
-                            opacity: [0, 1, 0],
-                            scale: [0, 1, 0],
-                            x: `${p.x}vw`,
-                            y: `${p.y}vh`
-                        }}
-                        transition={{
-                            duration: Math.random() * 5 + 3,
-                            repeat: Infinity,
-                            ease: "linear",
-                            delay: Math.random() * 2
-                        }}
-                        className="absolute w-2 h-2 bg-accent rounded-sm"
-                    />
-                ))}
-            </div>
+                        initial={{ y: 50, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ duration: 0.8, ease: 'easeOut' }}
+                        className="md:col-span-8 p-6 md:p-12 bg-[#0a0a0a] rounded-2xl border-2 border-white/10 text-white flex flex-col justify-center min-h-[400px]"
+                    >
+                        <div className="flex flex-col gap-6 max-w-3xl">
+                            <h1 className="text-4xl md:text-6xl font-anton uppercase tracking-tighter text-white mb-4 leading-[1.1]">
+                                .HI, I'M ANANYAA — <span className="text-accent underline decoration-[8px] underline-offset-[12px]">FULL STACK WEB DEVELOPER</span>
+                            </h1>
 
-            <TableOfContents />
+                            <p className="text-lg md:text-xl text-gray-300 leading-relaxed font-inter mb-4">
+                                I build production-ready web applications using
+                                <Badge color="#61DAFB" icon={<SiReact color="#61DAFB" size={14} />}>React</Badge>,
+                                <Badge color="#FFF" icon={<SiNextdotjs color="#FFF" size={14} />}>Next.js</Badge>,
+                                <Badge color="#3178C6" icon={<SiTypescript color="#3178C6" size={14} />}>TypeScript</Badge>,
+                                <Badge color="#339933" icon={<SiNodedotjs color="#339933" size={14} />}>Node.js</Badge>,
+                                and modern databases. I also work with
+                                <Badge color="#F24E1E" icon={<SiFigma color="#F24E1E" size={14} />}>Figma</Badge>
+                                and <Badge color="#0055FF" icon={<SiFramer color="#0055FF" size={14} />}>Framer</Badge>
+                                to design and prototype intuitive, high-converting user interfaces. Passionate about clean architecture and seamless user experiences, I focus on building scalable solutions that solve real-world problems with performance and modern aesthetics in mind.
+                            </p>
 
-            {/* Main Hero Header based on reference image */}
-            <div className="mt-8 md:mt-16 max-w-5xl z-10">
-                <motion.div
-                    initial={{ y: 100, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 1, ease: 'easeOut' }}
-                    className="border-8 border-black dark:border-white p-6 md:p-12 bg-neutral-bg dark:bg-dark-bg inline-block relative"
-                >
-                    <div className="absolute top-6 right-6 md:top-12 md:right-12 text-accent font-anton text-2xl md:text-4xl text-right leading-none transform origin-right">
-                        .RESUME<br />PRESENTA-<br />TION
-                    </div>
-                    <h1 className="text-[12vw] md:text-[8vw] font-anton leading-[0.85] tracking-tight uppercase flex flex-col">
-                        <span className="flex items-center">
-                            <span className="w-4 h-4 md:w-8 md:h-8 bg-black dark:bg-white inline-block mr-4 md:mr-6 mb-2 md:mb-4 relative top-1 md:top-4" />
-                            HI, I'M
-                        </span>
-                        <span className="text-accent underline decoration-8 underline-offset-[12px]">ANANYAA</span>
-                    </h1>
-
-                    <div className="mt-8 pt-6 border-t-4 border-black dark:border-white flex flex-col md:flex-row justify-between gap-6 font-space font-bold uppercase text-sm md:text-base">
-                        <div className="flex gap-12">
-                            <div className="flex flex-col">
-                                <span className="text-xs mb-1 opacity-60">ROLE</span>
-                                <span>FULL STACK DEVELOPER</span>
-                            </div>
-                            <div className="flex flex-col">
-                                <span className="text-xs mb-1 opacity-60">LOCATION</span>
-                                <span>123, STREET, CITY, COUNTRY NAME</span>
+                            <div className="flex flex-wrap gap-4 mt-4">
+                                <a href="https://drive.google.com/file/d/1UvHKVfH9QPY7l6G7ZG54x1FEKQGYoNvF/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-[#111] text-white border-2 border-[#333] hover:border-gray-500 rounded-lg hover:bg-[#222] transition-colors font-medium font-inter">
+                                    <FileText size={20} />
+                                    Resume / CV
+                                </a>
+                                <a href="#contact" className="flex items-center gap-2 px-6 py-3 bg-white text-black border-2 border-white rounded-lg hover:bg-gray-200 transition-colors font-medium font-inter">
+                                    <Send size={20} />
+                                    Get in touch
+                                </a>
                             </div>
                         </div>
+                    </motion.div>
 
-                        <div className="flex items-end flex-col">
-                            <div className="h-8 w-32 flex gap-[2px]">
-                                {/* Barcode decoration */}
-                                {Array.from({ length: 25 }).map((_, i) => (
-                                    <div key={i} className="h-full bg-black dark:bg-white" style={{ width: Math.random() * 4 + 1 + 'px' }} />
-                                ))}
-                            </div>
-                        </div>
+                    {/* Right Side Column (Image + Resume button) */}
+                    <div className="md:col-span-4 flex flex-col gap-6 md:gap-8">
+
+                        {/* Image Box */}
+                        <motion.div
+                            initial={{ x: 50, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+                            className="bg-[#1a1a1a] rounded-2xl border-2 border-white/10 flex-1 overflow-hidden group relative min-h-[300px]"
+                        >
+                            <img
+                                src="/profile.jpeg" /* Make sure your photo is named 'profile.jpeg' in the public folder */
+                                alt="Ananyaa"
+                                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 grayscale group-hover:grayscale-0 cursor-pointer object-top"
+                            />
+                        </motion.div>
+
                     </div>
-                </motion.div>
+                </div>
             </div>
-
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 1 }}
-                className="self-start md:self-end mt-12 md:mt-0 font-space text-lg md:text-2xl font-bold uppercase max-w-lg z-10"
-            >
-                <p className="border-l-4 border-accent pl-4">
-                    From curious student hacking first apps &rarr; grinding freelance gigs &rarr; mastering full stack &rarr; building scalable MVPs &rarr; future visionary scaling startups.
-                </p>
-            </motion.div>
         </section>
     );
 };

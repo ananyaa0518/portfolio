@@ -4,7 +4,9 @@ import { Github, Linkedin, Twitter, Terminal as TerminalIcon } from 'lucide-reac
 
 export const Contact: React.FC = () => {
     const [typedText, setTypedText] = useState('');
-    const fullText = "Let's build your story.";
+    const fullTextPart1 = "LET'S BUILD ";
+    const fullTextPart2 = "YOUR STORY.";
+    const fullText = fullTextPart1 + fullTextPart2;
 
     const [terminalHistory, setTerminalHistory] = useState([
         { type: 'system', text: 'Initialize secure connection to [ANANYAA] server...' },
@@ -91,27 +93,32 @@ export const Contact: React.FC = () => {
     };
 
     return (
-        <section id="contact" className="min-h-screen w-full flex flex-col justify-between p-8 md:p-16 bg-neutral-bg dark:bg-dark-bg text-neutral-text dark:text-dark-text border-b-8 border-black dark:border-white">
-            <div className="max-w-7xl mx-auto w-full flex-grow flex flex-col md:flex-row gap-16">
+        <section id="contact" className="w-full max-w-7xl mx-auto flex flex-col justify-between py-16 px-6 md:px-12">
+            <div className="w-full flex-grow flex flex-col md:flex-row gap-8 md:gap-16">
                 {/* Left Side: CTA & Socials */}
                 <div className="w-full md:w-1/2 flex flex-col justify-center">
-                    <h2 className="text-6xl md:text-8xl font-anton uppercase mb-8 leading-[0.9]">
-                        {typedText}
+                    <h2 className="text-4xl md:text-5xl font-anton uppercase mb-12 tracking-tighter">
+                        .{typedText.substring(0, fullTextPart1.length)}
+                        {typedText.substring(fullTextPart1.length).length > 0 && (
+                            <span className="text-accent underline decoration-[8px] underline-offset-[12px]">
+                                {typedText.substring(fullTextPart1.length)}
+                            </span>
+                        )}
                         <motion.span
                             animate={{ opacity: [1, 0, 1] }}
                             transition={{ repeat: Infinity, duration: 0.8 }}
-                            className="inline-block w-8 h-16 bg-accent align-middle ml-2"
+                            className="inline-block w-8 h-[1em] bg-accent align-middle ml-2"
                         />
                     </h2>
 
                     <div className="mt-12 flex gap-6">
-                        <a href="https://github.com/ananyaa0518" target="_blank" rel="noopener noreferrer" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all transform hover:-translate-y-2 group">
+                        <a href="https://github.com/ananyaa0518" target="_blank" rel="noopener noreferrer" className="w-16 h-16 rounded-2xl border-2 border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all transform hover:-translate-y-2 group">
                             <Github size={32} className="group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://www.linkedin.com/in/ananyaa1805/" target="_blank" rel="noopener noreferrer" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white transition-all transform hover:-translate-y-2 group">
+                        <a href="https://www.linkedin.com/in/ananyaa1805/" target="_blank" rel="noopener noreferrer" className="w-16 h-16 rounded-2xl border-2 border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-[#0A66C2] hover:border-transparent hover:text-white transition-all transform hover:-translate-y-2 group">
                             <Linkedin size={32} className="group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://x.com/ananyaaa_err" target="_blank" rel="noopener noreferrer" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all transform hover:-translate-y-2 group">
+                        <a href="https://x.com/ananyaaa_err" target="_blank" rel="noopener noreferrer" className="w-16 h-16 rounded-2xl border-2 border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all transform hover:-translate-y-2 group">
                             <Twitter size={32} className="group-hover:scale-110 transition-transform" />
                         </a>
                     </div>
@@ -120,10 +127,10 @@ export const Contact: React.FC = () => {
                 {/* Right Side: Terminal Simulation */}
                 <div className="w-full md:w-1/2 flex flex-col justify-center">
                     <div
-                        className="w-full h-[500px] bg-[#0c0c0c] border-4 border-black dark:border-white flex flex-col font-mono text-sm md:text-base relative cursor-text"
+                        className="w-full h-[400px] md:h-[500px] rounded-2xl bg-[#0c0c0c] border-2 border-white/20 flex flex-col font-mono text-sm md:text-base relative cursor-text overflow-hidden"
                         onClick={() => inputRef.current?.focus()}
                     >
-                        <div className="h-10 bg-[#1a1a1a] border-b-2 border-black dark:border-white flex items-center px-4 gap-2 text-white/50">
+                        <div className="h-10 bg-[#1a1a1a] border-b-2 border-white/20 flex items-center px-4 gap-2 text-white/50">
                             <TerminalIcon size={16} />
                             <span>contact_form.sh</span>
                         </div>
@@ -164,7 +171,8 @@ export const Contact: React.FC = () => {
             </div>
 
             <div className="w-full flex justify-between items-end mt-16 font-space font-bold uppercase tracking-widest text-sm opacity-60">
-                <div>&copy; 2026 ANANYAA | ananyaa02006@gmail.com</div>
+                <div><div>Design & Developed by Ananyaa</div>
+                    <div>&copy;2026. All rights reserved.</div></div>
                 <div className="hover:text-accent transition-colors duration-300">The End? Nah, plot twist incoming.</div>
             </div>
         </section>
