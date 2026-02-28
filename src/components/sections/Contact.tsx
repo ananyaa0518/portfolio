@@ -7,11 +7,12 @@ export const Contact: React.FC = () => {
     const fullText = "Let's build your story.";
 
     const [terminalHistory, setTerminalHistory] = useState([
-        { type: 'system', text: 'Initialize secure connection to [D.P. RAZUMIKHIN] server...' },
+        { type: 'system', text: 'Initialize secure connection to [ANANYAA] server...' },
         { type: 'system', text: 'Connection established. Type your message below.' }
     ]);
     const [inputValue, setInputValue] = useState('');
     const [step, setStep] = useState<'email' | 'message' | 'done'>('email');
+    const [emailCache, setEmailCache] = useState('');
 
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -35,6 +36,7 @@ export const Contact: React.FC = () => {
 
         if (step === 'email') {
             if (inputValue.includes('@') && inputValue.includes('.')) {
+                setEmailCache(inputValue);
                 setStep('message');
                 setTimeout(() => {
                     setTerminalHistory(prev => [...prev, { type: 'system', text: 'Email accepted. Please enter your message:' }]);
@@ -46,13 +48,43 @@ export const Contact: React.FC = () => {
             }
         } else if (step === 'message') {
             setStep('done');
-            setTimeout(() => {
-                setTerminalHistory(prev => [
-                    ...prev,
-                    { type: 'system', text: 'Processing payload...' },
-                    { type: 'success', text: 'SUCCESS: Message transmitted. Awaiting response.' }
-                ]);
-            }, 1000);
+
+            // Send to Web3Forms
+            setTimeout(async () => {
+                setTerminalHistory(prev => [...prev, { type: 'system', text: 'Transmitting payload to network...' }]);
+
+                try {
+                    const response = await fetch("https://api.web3forms.com/submit", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json",
+                        },
+                        body: JSON.stringify({
+                            access_key: "2fe17f6c-da4b-4557-bc92-0bab7356c055",
+                            subject: "New Message from Terminal Portfolio",
+                            email: emailCache,
+                            message: inputValue,
+                        }),
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        setTerminalHistory(prev => [
+                            ...prev,
+                            { type: 'success', text: 'SUCCESS: Payload delivered to Ananyaa.' }
+                        ]);
+                    } else {
+                        throw new Error("API rejected payload.");
+                    }
+                } catch (error) {
+                    setTerminalHistory(prev => [
+                        ...prev,
+                        { type: 'error', text: 'ERR: Transmission failed. Network interference detected.' }
+                    ]);
+                }
+            }, 500);
         }
 
         setInputValue('');
@@ -73,13 +105,13 @@ export const Contact: React.FC = () => {
                     </h2>
 
                     <div className="mt-12 flex gap-6">
-                        <a href="#" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all transform hover:-translate-y-2 group">
+                        <a href="https://github.com/ananyaa0518" target="_blank" rel="noopener noreferrer" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all transform hover:-translate-y-2 group">
                             <Github size={32} className="group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="#" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white transition-all transform hover:-translate-y-2 group">
+                        <a href="https://www.linkedin.com/in/ananyaa1805/" target="_blank" rel="noopener noreferrer" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white transition-all transform hover:-translate-y-2 group">
                             <Linkedin size={32} className="group-hover:scale-110 transition-transform" />
                         </a>
-                        <a href="#" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all transform hover:-translate-y-2 group">
+                        <a href="https://x.com/ananyaaa_err" target="_blank" rel="noopener noreferrer" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all transform hover:-translate-y-2 group">
                             <Twitter size={32} className="group-hover:scale-110 transition-transform" />
                         </a>
                     </div>
@@ -115,7 +147,7 @@ export const Contact: React.FC = () => {
 
                             {step !== 'done' && (
                                 <form onSubmit={handleTerminalSubmit} className="flex gap-2 mt-2">
-                                    <span className="text-accent">{step === 'email' ? 'guest@dp-razumikhin:~$ email=' : 'guest@dp-razumikhin:~$ msg='}</span>
+                                    <span className="text-accent">{step === 'email' ? 'guest@ananyaa:~$ email=' : 'guest@ananyaa:~$ msg='}</span>
                                     <input
                                         ref={inputRef}
                                         type="text"
@@ -132,7 +164,7 @@ export const Contact: React.FC = () => {
             </div>
 
             <div className="w-full flex justify-between items-end mt-16 font-space font-bold uppercase tracking-widest text-sm opacity-60">
-                <div>&copy; 2026 D.P. RAZUMIKHIN</div>
+                <div>&copy; 2026 ANANYAA | ananyaa02006@gmail.com</div>
                 <div className="hover:text-accent transition-colors duration-300">The End? Nah, plot twist incoming.</div>
             </div>
         </section>

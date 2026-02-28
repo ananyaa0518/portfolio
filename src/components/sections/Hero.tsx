@@ -51,10 +51,9 @@ export const Hero: React.FC = () => {
                     <h1 className="text-[12vw] md:text-[8vw] font-anton leading-[0.85] tracking-tight uppercase flex flex-col">
                         <span className="flex items-center">
                             <span className="w-4 h-4 md:w-8 md:h-8 bg-black dark:bg-white inline-block mr-4 md:mr-6 mb-2 md:mb-4 relative top-1 md:top-4" />
-                            DMITRI
+                            HI, I'M
                         </span>
-                        <span>PROKOFICH</span>
-                        <span className="text-accent underline decoration-8 underline-offset-[12px]">RAZUMIKHIN</span>
+                        <span className="text-accent underline decoration-8 underline-offset-[12px]">ANANYAA</span>
                     </h1>
 
                     <div className="mt-8 pt-6 border-t-4 border-black dark:border-white flex flex-col md:flex-row justify-between gap-6 font-space font-bold uppercase text-sm md:text-base">
