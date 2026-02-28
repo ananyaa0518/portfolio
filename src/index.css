@@ -7,10 +7,10 @@
   --font-space: "Space Grotesk", sans-serif;
   --font-inter: "Inter", sans-serif;
 
-  --color-neutral-bg: #FAFAFA;
-  --color-neutral-text: #09090B;
-  --color-dark-bg: #09090B;
-  --color-dark-text: #FAFAFA;
+  --color-neutral-bg: #09090B;
+  --color-neutral-text: #FAFAFA;
+  --color-dark-bg: #FAFAFA;
+  --color-dark-text: #09090B;
   --color-accent: #2563EB;
 }
 
