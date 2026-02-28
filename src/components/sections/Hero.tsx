@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Send } from 'lucide-react';
 import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiFigma, SiFramer } from 'react-icons/si';
@@ -15,6 +15,22 @@ const Badge = ({ children, color, icon }: { children: React.ReactNode, color: st
 );
 
 export const Hero: React.FC = () => {
+    const [typedText, setTypedText] = useState('');
+    const fullTextPart1 = ".HI, I'M ANANYAA — ";
+    const fullTextPart2 = "FULL STACK WEB DEVELOPER";
+    const fullText = fullTextPart1 + fullTextPart2;
+
+    useEffect(() => {
+        let i = 0;
+        const typingInterval = setInterval(() => {
+            setTypedText(fullText.slice(0, i));
+            i++;
+            if (i > fullText.length) {
+                clearInterval(typingInterval);
+            }
+        }, 100);
+        return () => clearInterval(typingInterval);
+    }, []);
 
     return (
         <section className="relative w-full flex flex-col justify-center pt-32 pb-8 px-6 md:px-12 overflow-hidden">
@@ -31,7 +47,17 @@ export const Hero: React.FC = () => {
                     >
                         <div className="flex flex-col gap-6 max-w-3xl">
                             <h1 className="text-4xl md:text-6xl font-anton uppercase tracking-tighter text-white mb-4 leading-[1.1]">
-                                .HI, I'M ANANYAA — <span className="text-accent underline decoration-[8px] underline-offset-[12px]">FULL STACK WEB DEVELOPER</span>
+                                {typedText.substring(0, fullTextPart1.length)}
+                                {typedText.substring(fullTextPart1.length).length > 0 && (
+                                    <span className="text-accent underline decoration-[8px] underline-offset-[12px]">
+                                        {typedText.substring(fullTextPart1.length)}
+                                    </span>
+                                )}
+                                <motion.span
+                                    animate={{ opacity: [1, 0, 1] }}
+                                    transition={{ repeat: Infinity, duration: 0.8 }}
+                                    className="inline-block w-6 md:w-8 h-[0.8em] bg-accent align-middle ml-2"
+                                />
                             </h1>
 
                             <p className="text-lg md:text-xl text-gray-300 leading-relaxed font-inter mb-4">
