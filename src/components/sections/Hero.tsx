@@ -33,7 +33,7 @@ export const Hero: React.FC = () => {
     }, []);
 
     return (
-        <section className="relative w-full flex flex-col justify-center pt-32 pb-8 px-6 md:px-12 overflow-hidden">
+        <section tabIndex={-1} autoFocus className="relative w-full flex flex-col justify-center pt-32 pb-8 px-6 md:px-12 overflow-hidden outline-none">
             {/* Bento Grid Layout */}
             <div className="max-w-7xl w-full mx-auto z-10 pt-24 md:pt-0">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
