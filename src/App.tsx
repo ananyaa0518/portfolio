@@ -1,0 +1,27 @@
+import { CustomCursor } from './components/ui/CustomCursor';
+import { ThemeSwitcher } from './components/ui/ThemeSwitcher';
+import { PageTransition } from './components/layout/PageTransition';
+import { Hero } from './components/sections/Hero';
+import { Skills } from './components/sections/Skills';
+import { Projects } from './components/sections/Projects';
+import { Contact } from './components/sections/Contact';
+
+function App() {
+  return (
+    <div className="relative min-h-screen w-full overflow-hidden bg-neutral-bg dark:bg-dark-bg text-neutral-text dark:text-dark-text selection:bg-accent selection:text-white">
+      <CustomCursor />
+      <ThemeSwitcher />
+
+      <PageTransition isAnimating={false}>
+        <main className="w-full relative z-10">
+          <Hero />
+          <Skills />
+          <Projects />
+          <Contact />
+        </main>
+      </PageTransition>
+    </div>
+  );
+}
+
+export default App;

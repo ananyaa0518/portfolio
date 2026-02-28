@@ -1,0 +1,140 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Github, Linkedin, Twitter, Terminal as TerminalIcon } from 'lucide-react';
+
+export const Contact: React.FC = () => {
+    const [typedText, setTypedText] = useState('');
+    const fullText = "Let's build your story.";
+
+    const [terminalHistory, setTerminalHistory] = useState([
+        { type: 'system', text: 'Initialize secure connection to [D.P. RAZUMIKHIN] server...' },
+        { type: 'system', text: 'Connection established. Type your message below.' }
+    ]);
+    const [inputValue, setInputValue] = useState('');
+    const [step, setStep] = useState<'email' | 'message' | 'done'>('email');
+
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        let i = 0;
+        const typingInterval = setInterval(() => {
+            setTypedText(fullText.slice(0, i));
+            i++;
+            if (i > fullText.length) {
+                clearInterval(typingInterval);
+            }
+        }, 100);
+        return () => clearInterval(typingInterval);
+    }, []);
+
+    const handleTerminalSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!inputValue.trim()) return;
+
+        setTerminalHistory(prev => [...prev, { type: 'user', text: `> ${inputValue}` }]);
+
+        if (step === 'email') {
+            if (inputValue.includes('@') && inputValue.includes('.')) {
+                setStep('message');
+                setTimeout(() => {
+                    setTerminalHistory(prev => [...prev, { type: 'system', text: 'Email accepted. Please enter your message:' }]);
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    setTerminalHistory(prev => [...prev, { type: 'error', text: 'ERR: Invalid email format. Try again:' }]);
+                }, 500);
+            }
+        } else if (step === 'message') {
+            setStep('done');
+            setTimeout(() => {
+                setTerminalHistory(prev => [
+                    ...prev,
+                    { type: 'system', text: 'Processing payload...' },
+                    { type: 'success', text: 'SUCCESS: Message transmitted. Awaiting response.' }
+                ]);
+            }, 1000);
+        }
+
+        setInputValue('');
+    };
+
+    return (
+        <section id="contact" className="min-h-screen w-full flex flex-col justify-between p-8 md:p-16 bg-neutral-bg dark:bg-dark-bg text-neutral-text dark:text-dark-text border-b-8 border-black dark:border-white">
+            <div className="max-w-7xl mx-auto w-full flex-grow flex flex-col md:flex-row gap-16">
+                {/* Left Side: CTA & Socials */}
+                <div className="w-full md:w-1/2 flex flex-col justify-center">
+                    <h2 className="text-6xl md:text-8xl font-anton uppercase mb-8 leading-[0.9]">
+                        {typedText}
+                        <motion.span
+                            animate={{ opacity: [1, 0, 1] }}
+                            transition={{ repeat: Infinity, duration: 0.8 }}
+                            className="inline-block w-8 h-16 bg-accent align-middle ml-2"
+                        />
+                    </h2>
+
+                    <div className="mt-12 flex gap-6">
+                        <a href="#" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all transform hover:-translate-y-2 group">
+                            <Github size={32} className="group-hover:scale-110 transition-transform" />
+                        </a>
+                        <a href="#" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white transition-all transform hover:-translate-y-2 group">
+                            <Linkedin size={32} className="group-hover:scale-110 transition-transform" />
+                        </a>
+                        <a href="#" className="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all transform hover:-translate-y-2 group">
+                            <Twitter size={32} className="group-hover:scale-110 transition-transform" />
+                        </a>
+                    </div>
+                </div>
+
+                {/* Right Side: Terminal Simulation */}
+                <div className="w-full md:w-1/2 flex flex-col justify-center">
+                    <div
+                        className="w-full h-[500px] bg-[#0c0c0c] border-4 border-black dark:border-white flex flex-col font-mono text-sm md:text-base relative cursor-text"
+                        onClick={() => inputRef.current?.focus()}
+                    >
+                        <div className="h-10 bg-[#1a1a1a] border-b-2 border-black dark:border-white flex items-center px-4 gap-2 text-white/50">
+                            <TerminalIcon size={16} />
+                            <span>contact_form.sh</span>
+                        </div>
+
+                        <div className="flex-1 p-6 overflow-y-auto flex flex-col gap-2">
+                            {terminalHistory.map((line, i) => (
+                                <motion.div
+                                    key={i}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    className={`
+                    ${line.type === 'system' ? 'text-blue-400' : ''}
+                    ${line.type === 'error' ? 'text-red-500' : ''}
+                    ${line.type === 'success' ? 'text-green-400' : ''}
+                    ${line.type === 'user' ? 'text-white' : ''}
+                  `}
+                                >
+                                    {line.text}
+                                </motion.div>
+                            ))}
+
+                            {step !== 'done' && (
+                                <form onSubmit={handleTerminalSubmit} className="flex gap-2 mt-2">
+                                    <span className="text-accent">{step === 'email' ? 'guest@dp-razumikhin:~$ email=' : 'guest@dp-razumikhin:~$ msg='}</span>
+                                    <input
+                                        ref={inputRef}
+                                        type="text"
+                                        value={inputValue}
+                                        onChange={(e) => setInputValue(e.target.value)}
+                                        className="flex-1 bg-transparent border-none outline-none text-white focus:ring-0 p-0"
+                                        autoFocus
+                                    />
+                                </form>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="w-full flex justify-between items-end mt-16 font-space font-bold uppercase tracking-widest text-sm opacity-60">
+                <div>&copy; 2026 D.P. RAZUMIKHIN</div>
+                <div className="hover:text-accent transition-colors duration-300">The End? Nah, plot twist incoming.</div>
+            </div>
+        </section>
+    );
+};
