@@ -36,7 +36,7 @@ export const Projects: React.FC = () => {
     return (
         <section id="works" className="w-full max-w-7xl mx-auto py-16 px-6 md:px-12">
             <div>
-                <h2 className="text-4xl md:text-5xl font-anton uppercase mb-12 tracking-tighter">
+                <h2 className="text-4xl md:text-5xl font-anton uppercase mb-12 tracking-tighter text-white">
                     .MY <span className="text-accent underline decoration-[8px] underline-offset-[12px]">PROJECTS</span>
                 </h2>
 
@@ -54,7 +54,7 @@ export const Projects: React.FC = () => {
                                 rotateY: 5,
                                 boxShadow: "20px 20px 0px 0px var(--accent-color)"
                             }}
-                            className="group border-2 border-black/10 dark:border-white/10 rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 transform-gpu bg-[#F4F4F0] dark:bg-[#111]"
+                            className="group border-2 border-white/10 rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 transform-gpu bg-[#0a0a0a] text-white"
                         >
                             <div>
                                 {project.featured && (
@@ -75,14 +75,14 @@ export const Projects: React.FC = () => {
                                 </p>
                                 <div className="flex flex-wrap gap-2 mb-6">
                                     {project.stack.map(tech => (
-                                        <span key={tech} className="px-3 py-1 bg-black text-white dark:bg-white dark:text-black font-space text-sm font-bold uppercase">
+                                        <span key={tech} className="px-3 py-1 bg-[#1a1a1a] border border-dotted border-[#555] rounded-md text-gray-200 font-space text-sm font-bold uppercase shadow-sm">
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
                             </div>
 
-                            <div className="mt-8 pt-4 border-t-2 border-black/10 dark:border-white/10 flex flex-col gap-4">
+                            <div className="mt-8 pt-4 border-t-2 border-white/10 flex flex-col gap-4">
                                 <div className="font-mono text-sm uppercase tracking-widest text-accent font-bold">
                                     [ {project.metrics} ]
                                 </div>
